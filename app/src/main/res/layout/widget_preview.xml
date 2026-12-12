@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="10dp" android:background="@drawable/preview_bg">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="● 3-day streak       12/25 min   D-70" android:textSize="12sp"
+        android:textStyle="bold" android:textColor="@color/seal" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="6dp" android:orientation="vertical" android:gravity="center"
+        android:background="@drawable/preview_card">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="공항" android:textSize="34sp" android:textStyle="bold" android:textColor="@color/ink" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Tap to flip" android:textSize="11sp" android:textColor="@color/ink_soft" />
+    </LinearLayout>
+</LinearLayout>
