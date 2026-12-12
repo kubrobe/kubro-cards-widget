@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -15,6 +17,16 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
+
+        // Optional: put kubro.syncUrl and kubro.appKey in local.properties (never committed)
+        // so the app comes already connected and you don't have to paste anything on the phone.
+        val local = Properties().apply {
+            val f = rootProject.file("local.properties")
+            if (f.exists()) f.inputStream().use { load(it) }
+        }
+        fun quoted(v: String?) = "\"" + (v ?: "").replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+        buildConfigField("String", "SYNC_URL", quoted(local.getProperty("kubro.syncUrl")))
+        buildConfigField("String", "APP_KEY", quoted(local.getProperty("kubro.appKey")))
     }
 
     buildTypes {
@@ -33,6 +45,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

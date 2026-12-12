@@ -1,6 +1,7 @@
 package com.kubrobe.kubrocards.data
 
 import android.content.Context
+import com.kubrobe.kubrocards.BuildConfig
 import com.kubrobe.kubrocards.core.AppState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -40,10 +41,10 @@ class Store private constructor(context: Context) {
 
     // ---------- settings: the sync link and app key ----------
     var syncUrl: String
-        get() = prefs.getString("url", "") ?: ""
+        get() = prefs.getString("url", null)?.takeIf { it.isNotBlank() } ?: BuildConfig.SYNC_URL
         set(v) = prefs.edit().putString("url", v.trim()).apply()
     var appKey: String
-        get() = prefs.getString("key", "") ?: ""
+        get() = prefs.getString("key", null)?.takeIf { it.isNotBlank() } ?: BuildConfig.APP_KEY
         set(v) = prefs.edit().putString("key", v.trim()).apply()
     val isSetUp: Boolean get() = syncUrl.startsWith("https://") && appKey.isNotBlank()
 

@@ -42,6 +42,16 @@ Keep the sync link and key private: together they can read and change your flash
    No cable? **Build → Build App Bundle(s) / APK(s) → Build APK(s)**, then send
    `app/build/outputs/apk/debug/app-debug.apk` to the phone and open it (allow installs from that app).
 
+### Optional: build it already connected
+
+Add these two lines to `local.properties` in the project folder (it's ignored by git), then build.
+The app then starts connected and you can skip pasting on the phone.
+
+```
+kubro.syncUrl=https://script.google.com/macros/s/.../exec
+kubro.appKey=YOUR_APP_KEY
+```
+
 ## 3. On the phone
 
 1. In the Kubro Cards app, paste the **sync link** and **app key** and tap **Save and sync**.
